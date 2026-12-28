@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Root Winners</title>
+<!-- The SDK first, then the compiled app. Both as plain scripts: the shell
+     inlines a bundle into one document, and a type="module" script cannot be
+     inlined - the app would never mount. -->
+<script src="/appfold-sdk.js"></script>
+<style type="text/tailwindcss">
+/* ui:base */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Dark follows the SDK's data-appfold-theme on <html>. It arrives after
+   AppFold.ready(), so until then (and in a plain browser) the OS setting
+   decides - the second rule - unless the attribute says light. */
+@custom-variant dark {
+  &:where([data-appfold-theme=dark], [data-appfold-theme=dark] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-appfold-theme=light]), :root:not([data-appfold-theme=light]) *) {
+      @slot;
+    }
+  }
+}
+
+/* AppFold's palette as shadcn variables. Re-brand an app by overriding these
+   after this block: :root { --primary: #2563eb; } (and the dark block too). */
+:root {
+  --radius: 0.75rem;
+  --background: #f4f2ee;
+  --foreground: #1b1b1b;
+  --card: #fcfbf9;
+  --card-foreground: #1b1b1b;
+  --popover: #fcfbf9;
+  --popover-foreground: #1b1b1b;
+  --primary: #fc5748;
+  --primary-foreground: #fffaf9;
+  --secondary: #e9e5de;
+  --secondary-foreground: #1b1b1b;
+  --muted: #ebe7e1;
+  --muted-foreground: #6f6a63;
+  --accent: #ebe7e1;
+  --accent-foreground: #1b1b1b;
+  --destructive: #d8342a;
+  --border: rgb(128 120 110 / 0.24);
+  --input: rgb(128 120 110 / 0.34);
+  --ring: #fc5748;
+  --chart-1: #fc5748;
+  --chart-2: #2a9d8f;
+  --chart-3: #5b6cf0;
+  --chart-4: #f2a93b;
+  --chart-5: #8c6bd6;
+  --sidebar: #efece7;
+  --sidebar-foreground: #1b1b1b;
+  --sidebar-primary: #fc5748;
+  --sidebar-primary-foreground: #fffaf9;
+  --sidebar-accent: #e6e2db;
+  --sidebar-accent-foreground: #1b1b1b;
+  --sidebar-border: rgb(128 120 110 / 0.24);
+  --sidebar-ring: #fc5748;
+}
+
+/* Written twice on purpose: the attribute, and the OS setting while there is no attribute yet. */
+[data-appfold-theme=dark] {
+  --background: #141414;
+  --foreground: #eeeeee;
+  --card: #1c1c1c;
+  --card-foreground: #eeeeee;
+  --popover: #222222;
+  --popover-foreground: #eeeeee;
+  --primary: #fc5748;
+  --primary-foreground: #fffaf9;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #eeeeee;
+  --muted: #262626;
+  --muted-foreground: #a09d98;
+  --accent: #2c2c2c;
+  --accent-foreground: #eeeeee;
+  --destructive: #ff6a5e;
+  --border: rgb(128 128 128 / 0.26);
+  --input: rgb(128 128 128 / 0.34);
+  --ring: #fc5748;
+  --chart-1: #fc5748;
+  --chart-2: #3cc4b2;
+  --chart-3: #7c8af7;
+  --chart-4: #f5b85a;
+  --chart-5: #a68ae6;
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #eeeeee;
+  --sidebar-primary: #fc5748;
+  --sidebar-primary-foreground: #fffaf9;
+  --sidebar-accent: #2a2a2a;
+  --sidebar-accent-foreground: #eeeeee;
+  --sidebar-border: rgb(128 128 128 / 0.26);
+  --sidebar-ring: #fc5748;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-appfold-theme=light]) {
+    --background: #141414;
+    --foreground: #eeeeee;
+    --card: #1c1c1c;
+    --card-foreground: #eeeeee;
+    --popover: #222222;
+    --popover-foreground: #eeeeee;
+    --primary: #fc5748;
+    --primary-foreground: #fffaf9;
+    --secondary: #2a2a2a;
+    --secondary-foreground: #eeeeee;
+    --muted: #262626;
+    --muted-foreground: #a09d98;
+    --accent: #2c2c2c;
+    --accent-foreground: #eeeeee;
+    --destructive: #ff6a5e;
+    --border: rgb(128 128 128 / 0.26);
+    --input: rgb(128 128 128 / 0.34);
+    --ring: #fc5748;
+    --chart-1: #fc5748;
+    --chart-2: #3cc4b2;
+    --chart-3: #7c8af7;
+    --chart-4: #f5b85a;
+    --chart-5: #a68ae6;
+    --sidebar: #1a1a1a;
+    --sidebar-foreground: #eeeeee;
+    --sidebar-primary: #fc5748;
+    --sidebar-primary-foreground: #fffaf9;
+    --sidebar-accent: #2a2a2a;
+    --sidebar-accent-foreground: #eeeeee;
+    --sidebar-border: rgb(128 128 128 / 0.26);
+    --sidebar-ring: #fc5748;
+  }
+}
+
+@theme inline {
+  --font-sans: "Albert Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  [data-appfold-theme=dark] {
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-appfold-theme=light]) {
+      color-scheme: dark;
+    }
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+/* /ui:base */
+/* ui:app-shell */
+/* The document is a frame, not a page: it never scrolls, only the screens
+   inside it do. A scrolling document is what made apps feel like websites on
+   iOS - the status bar strip scrolled away, and focusing a field pushed the
+   whole app up under the notch with the tab bar riding on the keyboard. */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* keyboard:hidden - while the on-screen keyboard is up (AppShell sets
+   data-keyboard on <html>). Things pinned to the bottom step aside for it,
+   the way a native tab bar is covered rather than pushed up. */
+@custom-variant keyboard (&:where([data-keyboard], [data-keyboard] *));
+
+/* Where a tab screen's content starts: under the notch, and under the shell's
+   round menu button where there is one (it is 0 with edge swipes and in a
+   desktop window). There is no top bar to do this, so the screen's own top
+   padding does - and its scroll-padding, which the keyboard reads, so a
+   focused field is never revealed under the clock. A pushed screen's bar is
+   level with the menu button and at least 50px tall. */
+[data-slot=app-shell] {
+  --app-shell-top: max(calc(env(safe-area-inset-top) + 0.75rem), var(--appfold-menu-inset-top, 0px));
+  --app-shell-pushed-top: max(calc(env(safe-area-inset-top) + 3.125rem), var(--appfold-menu-inset-top, 0px));
+}
+
+/* The left inset a screen keeps: the safe area, which is the island's on a
+   phone held sideways. */
+[data-slot=app-shell] {
+  --app-shell-inset-left: env(safe-area-inset-left);
+}
+/* /ui:app-shell */
+/* ui:font-dm-sans */
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 100 1000; font-display: swap; src: url("fonts/dm-sans-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 100 1000; font-display: swap; src: url("fonts/dm-sans-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+/* /ui:font-dm-sans */
+/* ui:font-fraunces */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/fraunces-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/fraunces-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("fonts/fraunces-latin-ext-wght-italic.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("fonts/fraunces-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+/* /ui:font-fraunces */
+/* ui:look-garden */
+/* Garden: leaf greens and cream, soft serif headings, tinted bands - plants, outdoors, wellness. AppFold's own look. Change it after this block, not in it. */
+:root {
+  --radius: 1rem;
+  --background: #f2f4ec;
+  --foreground: #1e2a1f;
+  --card: #fbfcf7;
+  --card-foreground: #1e2a1f;
+  --popover: #ffffff;
+  --popover-foreground: #1e2a1f;
+  --primary: #3f6b35;
+  --primary-foreground: #ffffff;
+  --secondary: #e6ebdc;
+  --secondary-foreground: #1e2a1f;
+  --muted: #e6ebdc;
+  --muted-foreground: #566553;
+  --accent: #e6ebdc;
+  --accent-foreground: #1e2a1f;
+  --destructive: #b23a2e;
+  --border: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --input: color-mix(in oklab, var(--foreground) 22%, transparent);
+  --ring: #3f6b35;
+  --chart-1: #3f6b35;
+  --chart-2: #a3b18a;
+  --chart-3: #c98b4f;
+  --chart-4: #6c8ead;
+  --chart-5: #9b5a1f;
+  --sidebar: #e6ebdc;
+  --sidebar-foreground: #1e2a1f;
+  --sidebar-primary: #3f6b35;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e6ebdc;
+  --sidebar-accent-foreground: #1e2a1f;
+  --sidebar-border: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --sidebar-ring: #3f6b35;
+  --shadow-2xs: 0 1px 1px rgb(20 20 40 / 0.05);
+  --shadow-xs: 0 1px 2px rgb(20 20 40 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(20 20 40 / 0.05), 0 4px 14px -4px rgb(20 20 40 / 0.08);
+  --shadow: 0 1px 2px rgb(20 20 40 / 0.05), 0 4px 14px -4px rgb(20 20 40 / 0.08);
+  --shadow-md: 0 2px 4px rgb(20 20 40 / 0.05), 0 10px 24px -8px rgb(20 20 40 / 0.08);
+  --shadow-lg: 0 4px 8px rgb(20 20 40 / 0.05), 0 18px 40px -12px rgb(20 20 40 / 0.08);
+}
+[data-appfold-theme=dark] {
+  --background: #111712;
+  --foreground: #e4ecdf;
+  --card: #172019;
+  --card-foreground: #e4ecdf;
+  --popover: #1c261e;
+  --popover-foreground: #e4ecdf;
+  --primary: #8fc27a;
+  --primary-foreground: #111712;
+  --secondary: #1f2a21;
+  --secondary-foreground: #e4ecdf;
+  --muted: #1f2a21;
+  --muted-foreground: #9fb09a;
+  --accent: #1f2a21;
+  --accent-foreground: #e4ecdf;
+  --destructive: #f08c80;
+  --border: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --input: color-mix(in oklab, var(--foreground) 22%, transparent);
+  --ring: #8fc27a;
+  --chart-1: #8fc27a;
+  --chart-2: #c5d1ae;
+  --chart-3: #e0a875;
+  --chart-4: #98b6d1;
+  --chart-5: #d98c4a;
+  --sidebar: #1f2a21;
+  --sidebar-foreground: #e4ecdf;
+  --sidebar-primary: #8fc27a;
+  --sidebar-primary-foreground: #111712;
+  --sidebar-accent: #1f2a21;
+  --sidebar-accent-foreground: #e4ecdf;
+  --sidebar-border: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --sidebar-ring: #8fc27a;
+  --shadow-2xs: 0 1px 1px rgb(0 0 0 / 0.3);
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px -4px rgb(0 0 0 / 0.45);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px -4px rgb(0 0 0 / 0.45);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.3), 0 10px 24px -8px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.3), 0 18px 40px -12px rgb(0 0 0 / 0.45);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-appfold-theme=light]) {
+    --background: #111712;
+    --foreground: #e4ecdf;
+    --card: #172019;
+    --card-foreground: #e4ecdf;
+    --popover: #1c261e;
+    --popover-foreground: #e4ecdf;
+    --primary: #8fc27a;
+    --primary-foreground: #111712;
+    --secondary: #1f2a21;
+    --secondary-foreground: #e4ecdf;
+    --muted: #1f2a21;
+    --muted-foreground: #9fb09a;
+    --accent: #1f2a21;
+    --accent-foreground: #e4ecdf;
+    --destructive: #f08c80;
+    --border: color-mix(in oklab, var(--foreground) 12%, transparent);
+    --input: color-mix(in oklab, var(--foreground) 22%, transparent);
+    --ring: #8fc27a;
+    --chart-1: #8fc27a;
+    --chart-2: #c5d1ae;
+    --chart-3: #e0a875;
+    --chart-4: #98b6d1;
+    --chart-5: #d98c4a;
+    --sidebar: #1f2a21;
+    --sidebar-foreground: #e4ecdf;
+    --sidebar-primary: #8fc27a;
+    --sidebar-primary-foreground: #111712;
+    --sidebar-accent: #1f2a21;
+    --sidebar-accent-foreground: #e4ecdf;
+    --sidebar-border: color-mix(in oklab, var(--foreground) 12%, transparent);
+    --sidebar-ring: #8fc27a;
+    --shadow-2xs: 0 1px 1px rgb(0 0 0 / 0.3);
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px -4px rgb(0 0 0 / 0.45);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px -4px rgb(0 0 0 / 0.45);
+    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.3), 0 10px 24px -8px rgb(0 0 0 / 0.45);
+    --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.3), 0 18px 40px -12px rgb(0 0 0 / 0.45);
+  }
+}
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+}
+@theme inline {
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+@utility band {
+  background: color-mix(in oklab, var(--primary) 11%, var(--background));
+  border-radius: calc(var(--radius) + 0.5rem);
+  padding: 1.25rem;
+}
+/* /ui:look-garden */
+/* This app's own CSS, after the kit's theme (compiled at publish).
+   The theme is AppFold's palette. To give the app its own, override the
+   variables here - light AND dark, or the dark half keeps the coral:
+     :root { --primary: #2563eb; --ring: #2563eb; }
+     [data-appfold-theme=dark] { --primary: #3b82f6; --ring: #3b82f6; }
+     @media (prefers-color-scheme: dark) {
+       :root:not([data-appfold-theme=light]) { --primary: #3b82f6; --ring: #3b82f6; }
+     }
+   Everything else is Tailwind classes in the components. */
+@layer base {
+  /* Headings that wrap do so evenly, and a paragraph never ends on one
+     lonely word - cheap, and the difference shows on a 390px screen. */
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+/* The board game's look: parchment cards with ink outlines on a forest table.
+   Almendra (SIL Open Font License) is the hand-lettered title face. */
+@font-face { font-family: "Almendra"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/almendra-latin-ext-700.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Almendra"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/almendra-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@theme inline {
+  --font-display: "Almendra", ui-serif, Georgia, serif;
+}
+:root {
+  --background: #2c5140; --foreground: #fbf3de;
+  --card: #f8efd8; --card-foreground: #2a2018;
+  --popover: #f8efd8; --popover-foreground: #2a2018;
+  --primary: #bf4c10; --primary-foreground: #ffffff;
+  --secondary: #24453a; --secondary-foreground: #fbf3de;
+  --muted: #e6d8b4; --muted-foreground: #66553f;
+  --accent: #24453a; --accent-foreground: #fbf3de;
+  --destructive: #a3241a;
+  --border: #2a2018; --input: #2a2018; --ring: #fbf3de;
+}
+[data-appfold-theme=dark] {
+  --background: #14251e; --foreground: #f3e8cd;
+  --card: #2f2d24; --card-foreground: #f3e8cd;
+  --popover: #2f2d24; --popover-foreground: #f3e8cd;
+  --primary: #bf4c10; --primary-foreground: #ffffff;
+  --secondary: #0f1d17; --secondary-foreground: #f3e8cd;
+  --muted: #423e31; --muted-foreground: #bdb092;
+  --accent: #1f372d; --accent-foreground: #f3e8cd;
+  --destructive: #ff9a8a;
+  --border: #080d0a; --input: #8d8269; --ring: #f3e8cd;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-appfold-theme=light]) {
+  --background: #14251e; --foreground: #f3e8cd;
+  --card: #2f2d24; --card-foreground: #f3e8cd;
+  --popover: #2f2d24; --popover-foreground: #f3e8cd;
+  --primary: #bf4c10; --primary-foreground: #ffffff;
+  --secondary: #0f1d17; --secondary-foreground: #f3e8cd;
+  --muted: #423e31; --muted-foreground: #bdb092;
+  --accent: #1f372d; --accent-foreground: #f3e8cd;
+  --destructive: #ff9a8a;
+  --border: #080d0a; --input: #8d8269; --ring: #f3e8cd;
+  }
+}
+/* A drawer is parchment, not table: its plain text is ink. */
+[data-slot=drawer-content] {
+  --foreground: var(--card-foreground);
+  --ring: var(--card-foreground);
+  color: var(--card-foreground);
+}
+/* Corners cut by hand, no two the same. */
+@utility rough {
+  border-radius: 14px 10px 15px 9px;
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<!-- index.js is compiled from index.tsx when the version is published. Never
+     write it by hand, and never load it as a module. -->
+<script src="index.js"></script>
+</body>
+</html>

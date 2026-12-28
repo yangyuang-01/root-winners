@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.claude/
+.opencode/
+
+# Root faction art belongs to Leder Games: keep your copies out of the repository
+art/factions/*.webp
